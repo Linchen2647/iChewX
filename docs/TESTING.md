@@ -19,7 +19,8 @@
 | LatencyStatsTest | 2 | 2 | bounded ring、P50/P95/P99/max、空樣本與負值 clamp |
 | PerformanceTest | 2 | 2 | 組字、layout、payload、snapshot、libchewing 可重複分布與 P99 guard |
 | TextInputAdapterTest | 1 | 1 | 缺少 optional dependency／LinkageError fail closed |
-| **總計** | **35** | **35** | failures 0、errors 0、skipped 0 |
+| **私人 native 測試總計** | **35** | **35** | failures 0、errors 0、skipped 0 |
+| **普通／公開 build** | **35** | **32 通過** | failures 0、errors 0、skipped 3（native ABI 2、native benchmark 1） |
 
 測試報告在 `build/test-results/test/`。效能方法與結果見 `docs/PERFORMANCE.md`。自動測試使用 `CompletableFuture` 手動完成和 JDK `HttpServer`，不使用 sleep 斷言。
 
