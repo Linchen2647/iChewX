@@ -1,0 +1,10 @@
+iChewX is an independent client mod. No project license selected. No Minecraft binaries, game fonts or assets are bundled by this project.
+
+Build: Gradle Wrapper 9.8.0 (Apache-2.0, https://gradle.org/), Fabric Loom remap 1.17.2, Yarn 1.21.11+build.6, JUnit Jupiter 5.14.1. Runtime: Fabric Loader 0.20.1, Fabric API 0.141.6+1.21.11 (Apache-2.0), JNA 5.17.0, Gson 2.13.2, LWJGL 3.3.3 supplied by Minecraft/Fabric. Mod Menu 17.0.1 API compile-only, optional. See https://fabricmc.net/develop/ and https://github.com/TerraformersMC/ModMenu.
+
+Nested dependency: Xerial sqlite-jdbc 3.50.3.0 (Apache-2.0; SQLite public domain; see nested JAR META-INF for additional notices). Upstream https://github.com/xerial/sqlite-jdbc/releases/tag/3.50.3.0. Maven input SHA256 a3f53a2aa15ae9425a9e793bbe9c8e5288febeb4b65ef5c1a4e80d4c2045cf08.
+
+Optional -PpersonalNative build: PRIVATE USE ONLY; not cleared for redistribution.
+Unmodified Arch x86_64 libchewing-0.13.1-1-x86_64.pkg.tar.zst from https://archive.archlinux.org/packages/l/libchewing/ (SHA256 ff44b8c43d7594b3b007e0e4ba19743d86193c88e5c3f202830550b70721fe4f; individual hashes in chewing.sha256).
+Core: https://codeberg.org/chewing/libchewing/src/tag/v0.13.1 LGPL-2.1-or-later. Exact license text: third_party/libchewing-LGPL-2.1.txt. Dynamically loaded with JNA. Override via -Dichewx.native=/absolute/path/to/usr (this development version verifies exact files). Public distribution requires license text, attribution, corresponding source/build information, replacement/relinking support and legal review, including bundled Rust dependencies.
+Data: https://codeberg.org/chewing/libchewing-data/src/commit/bfba418ea8a4bd2fe10b9bf80b4bf81ec01af5f4 (upstream v0.13.1 submodule), word.dat, tsi.dat, swkb.dat, symbols.dat. Separate data redistribution terms and exact package provenance not confirmed; do not redistribute this build. No MOE dictionary or third-party icon included. iChewX pixel icon drawn for this project.

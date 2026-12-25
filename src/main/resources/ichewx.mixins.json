@@ -1,0 +1,5 @@
+{
+  "required": true, "package": "tw.ichewx.mixin", "compatibilityLevel": "JAVA_21",
+  "client": ["KeyboardMixin", "FieldAccess", "ScreenMixin", "MouseMixin", "BookAccess", "EditAccess", "ServerAccess", "SignAccess", "ClientMixin"],
+  "injectors": {"defaultRequire": 1}
+}

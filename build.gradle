@@ -1,0 +1,49 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.2' }
+group = 'tw.ichewx'
+version = '0.1.0-dev'
+loom {
+    splitEnvironmentSourceSets()
+    mods { ichewx { sourceSet sourceSets.main; sourceSet sourceSets.client } }
+}
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modCompileOnly("com.terraformersmc:modmenu:17.0.1") { transitive = false }
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    implementation("org.xerial:sqlite-jdbc:3.50.3.0") { transitive = false }
+    include("org.xerial:sqlite-jdbc:3.50.3.0") { transitive = false }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.1'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+test { useJUnitPlatform() }
+// Local use only, pending full data redistribution review.
+if (providers.gradleProperty('personalNative').isPresent()) {
+    processResources {
+        from('.local/chewing/usr') {
+            include 'lib/libchewing.so.3.3.1', 'share/libchewing/word.dat', 'share/libchewing/tsi.dat', 'share/libchewing/swkb.dat', 'share/libchewing/symbols.dat'
+            into 'native/linux-x86_64'
+        }
+    }
+}
+def localChewing = file('.local/chewing/usr').absolutePath
+test { systemProperty 'ichewx.native', localChewing }
+loom.runs.client {
+    if (!providers.gradleProperty('personalNative').isPresent()) vmArg "-Dichewx.native=$localChewing"
+    if (providers.gradleProperty('smokeWorld').isPresent()) {
+        programArgs '--quickPlaySingleplayer', 'ime'
+        vmArg '-Dichewx.trace=true'
+    }
+}
+processResources { from('THIRD_PARTY_NOTICES'); from('third_party') { into 'third_party' } }
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
